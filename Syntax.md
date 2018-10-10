@@ -224,3 +224,30 @@ row: B col: 2
 ```
 This can only be obtained using iterable unpacking - however, a problem here is that there must be a constant
 number of items to unpack in each cycle returned by the iterable otherwise an error will be raised
+
+Function calls:
+
+When calling functions, iterables can be used as separate arguments like so:
+```
+>>> values << [1, 2, 3]
+>>> show['hey', :values]
+hey 1 2 3
+```
+
+Multiple assignments:
+
+This can be used to get around the limitation of same-number unpacking in for loops. Unpacking can occur on
+either the left or right side of the assignment and each variation performs a different function:
+
+```
+>>> a, b, c << :[1, 2], 3
+>>> show[a, b, c]
+1 2 3
+```
+
+```
+>>> first, :last << :[1, 2], 3, [4, 5]
+>>> first
+1
+>>> last
+[2, 3, 4, 5]
